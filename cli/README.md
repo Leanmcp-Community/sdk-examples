@@ -6,27 +6,27 @@ Examples for testing `@leanmcp/cli` - the command-line tool for creating LeanMCP
 
 ```bash
 # Make all scripts executable
-chmod +x temp_/*.sh cleanup.sh
+chmod +x *.sh
 
 # Install the CLI globally
-./temp_/01_install_cli.sh
+./01_install_cli.sh
 
-# Create a test project
-./temp_/02_create_project.sh
+# Create a test project (created in temp_/)
+./02_create_project.sh
 
 # Install dependencies (if not done during create)
-./temp_/05_install_deps.sh
+./05_install_deps.sh
 
 # Start the dev server
-./temp_/06_run_dev_server.sh
+./06_run_dev_server.sh
 ```
 
-## Scripts in `temp_/`
+## Scripts
 
 | Script | Description |
 |--------|-------------|
 | `01_install_cli.sh` | Install `@leanmcp/cli` globally via npm |
-| `02_create_project.sh` | Create a new MCP server project |
+| `02_create_project.sh` | Create a new MCP server project in `temp_/` |
 | `03_create_project_npx.sh` | Create project using npx (no global install) |
 | `04_add_service.sh` | Add a new service to existing project |
 | `05_install_deps.sh` | Install npm dependencies |
@@ -38,14 +38,23 @@ chmod +x temp_/*.sh cleanup.sh
 | `11_build_project.sh` | Build for production |
 | `12_run_production.sh` | Run production build |
 
+## Folder Structure
+
+```
+cli/
+├── *.sh              # All scripts in base folder
+├── cleanup.sh        # Cleanup script
+├── README.md
+└── temp_/            # Generated projects go here
+    ├── my-test-mcp-server/
+    └── my-npx-mcp-server/
+```
+
 ## Cleanup
 
 ```bash
-# Remove test projects (keeps scripts)
+# Remove all generated projects in temp_/
 ./cleanup.sh
-
-# Remove everything including temp_ folder
-rm -rf temp_
 ```
 
 ## Requirements
