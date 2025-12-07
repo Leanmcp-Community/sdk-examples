@@ -3,12 +3,14 @@
 
 PROJECT_NAME="my-npx-mcp-server"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TEMP_DIR="$SCRIPT_DIR/temp_"
 
 echo "=== Creating LeanMCP project using npx ==="
-cd "$SCRIPT_DIR"
+mkdir -p "$TEMP_DIR"
+cd "$TEMP_DIR"
 
 # Create project using npx (no global install needed)
 npx @leanmcp/cli create "$PROJECT_NAME"
 
 echo ""
-echo "✅ Project created at: $SCRIPT_DIR/$PROJECT_NAME"
+echo "✅ Project created at: $TEMP_DIR/$PROJECT_NAME"
