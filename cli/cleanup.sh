@@ -11,8 +11,21 @@ echo ""
 if [ -d "$TEMP_DIR" ]; then
     echo "Removing contents of: $TEMP_DIR"
     rm -rf "$TEMP_DIR"/*
-    echo ""
-    echo "✅ Cleanup complete!"
 else
-    echo "Nothing to clean up. temp_ folder does not exist."
+    echo "temp_ folder does not exist or is empty."
 fi
+
+echo ""
+echo "=== Clearing npm cache ==="
+npm cache clean --force
+
+echo ""
+echo "=== Clearing npx cache ==="
+rm -rf ~/.npm/_npx
+
+echo ""
+echo "=== Killing any running node processes on port 3001 ==="
+lsof -ti:3001 | xargs kill -9 2>/dev/null || echo "No process running on port 3001"
+
+echo ""
+echo "✅ Cleanup complete!"
