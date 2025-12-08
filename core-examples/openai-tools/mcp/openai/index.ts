@@ -1,4 +1,6 @@
 import { Tool, Resource, SchemaConstraint, Optional } from "@leanmcp/core";
+import fs from "fs";
+import path from "path";
 
 /**
  * OpenAI Image Generation Service
@@ -77,11 +79,18 @@ class EditImageInput {
 export class OpenAIImageService {
   private apiKey: string;
   private baseUrl = "https://api.openai.com/v1";
+  private outputDir: string;
 
   constructor() {
     this.apiKey = process.env.OPENAI_API_KEY || "";
     if (!this.apiKey) {
       console.warn("[OpenAIImageService] OPENAI_API_KEY not set in environment");
+    }
+    
+    // Create output directory for generated images
+    this.outputDir = path.join(process.cwd(), "generated-images");
+    if (!fs.existsSync(this.outputDir)) {
+      fs.mkdirSync(this.outputDir, { recursive: true });
     }
   }
 
@@ -132,6 +141,17 @@ export class OpenAIImageService {
       throw new Error("No image data in response");
     }
 
+    // Save image to disk
+    const timestamp = Date.now();
+    const filename = `image_${timestamp}.png`;
+    const filepath = path.join(this.outputDir, filename);
+    
+    if (result.data[0].b64_json) {
+      const imageBuffer = Buffer.from(result.data[0].b64_json, "base64");
+      fs.writeFileSync(filepath, imageBuffer);
+      console.log(`[OpenAI] Image saved to: ${filepath}`);
+    }
+
     return {
       content: [{
         type: "text" as const,
@@ -141,9 +161,9 @@ export class OpenAIImageService {
           size,
           quality,
           created: result.created,
-          // Return base64 data or URL
-          imageBase64: result.data[0].b64_json || null,
-          imageUrl: result.data[0].url || null,
+          // File path where image is saved
+          savedTo: filepath,
+          filename,
           usage: result.usage || null
         }, null, 2)
       }]
@@ -186,6 +206,17 @@ export class OpenAIImageService {
 
     const result = await response.json();
 
+    // Save edited image to disk
+    const timestamp = Date.now();
+    const filename = `edited_${timestamp}.png`;
+    const filepath = path.join(this.outputDir, filename);
+    
+    if (result.data?.[0]?.b64_json) {
+      const imageBuffer = Buffer.from(result.data[0].b64_json, "base64");
+      fs.writeFileSync(filepath, imageBuffer);
+      console.log(`[OpenAI] Edited image saved to: ${filepath}`);
+    }
+
     return {
       content: [{
         type: "text" as const,
@@ -194,7 +225,8 @@ export class OpenAIImageService {
           model: "gpt-image-1",
           size: input.size || "1024x1024",
           created: result.created,
-          imageBase64: result.data?.[0]?.b64_json || null,
+          savedTo: filepath,
+          filename,
           usage: result.usage || null
         }, null, 2)
       }]
