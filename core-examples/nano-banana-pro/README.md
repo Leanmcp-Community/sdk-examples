@@ -1,6 +1,78 @@
 # nano-banana-pro
 
-MCP Server with Streamable HTTP Transport built with LeanMCP SDK
+MCP Server for Gemini Image Generation (Nano Banana & Nano Banana Pro) using LeanMCP SDK.
+
+## Models
+
+| Model | Gemini Name | Resolution | Best For |
+|-------|-------------|------------|----------|
+| **nano-banana** | gemini-2.5-flash-image | 1K | Fast, high-volume tasks |
+| **nano-banana-pro** | gemini-3-pro-image-preview | Up to 4K | Professional assets, complex instructions |
+
+## Features
+
+- **generateImage** - Text-to-image generation with aspect ratio & resolution control
+- **editImage** - Edit images with text instructions (add/remove elements, modify)
+- **styleTransfer** - Apply artistic styles (Van Gogh, anime, watercolor, etc.)
+- **getApiStatus** - Check API configuration and available models
+
+## Setup
+
+1. Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
+
+2. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Add your Gemini API key to `.env`:
+   ```
+   GEMINI_API_KEY=your-key-here
+   ```
+
+4. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+5. Start the server:
+   ```bash
+   npm run dev
+   ```
+
+## Example Prompts
+
+**Generate Image:**
+```json
+{
+  "prompt": "A photorealistic close-up of a Japanese ceramicist in his workshop",
+  "model": "nano-banana-pro",
+  "aspectRatio": "16:9",
+  "imageSize": "2K"
+}
+```
+
+**Edit Image:**
+```json
+{
+  "imageBase64": "...",
+  "prompt": "Add a wizard hat to the cat",
+  "model": "nano-banana"
+}
+```
+
+**Style Transfer:**
+```json
+{
+  "imageBase64": "...",
+  "style": "Vincent van Gogh's Starry Night",
+  "instructions": "Keep the composition but use swirling brushstrokes"
+}
+```
+
+## Output
+
+Generated images are saved to `./generated-images/` folder
 
 ## Quick Start
 
