@@ -20,7 +20,8 @@
   "license": "MIT",
   "dependencies": {
     "@leanmcp/core": "^0.3.2",
-    "dotenv": "^16.5.0"
+    "dotenv": "^16.5.0",
+    "openai": "^6.10.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
