@@ -2,6 +2,14 @@
 
 Examples for testing `@leanmcp/cli` - the command-line tool for creating LeanMCP projects.
 
+## One-Line Install (Mac/Linux)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Leanmcp-Community/sdk-examples/main/cli/install.sh | bash
+```
+
+This installs `@leanmcp/cli` globally with all prerequisites checked.
+
 ## Quick Start
 
 ```bash
