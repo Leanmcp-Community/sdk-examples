@@ -16,6 +16,10 @@ else
 fi
 
 echo ""
+echo "=== Uninstalling @leanmcp/cli globally ==="
+npm uninstall -g @leanmcp/cli 2>/dev/null || echo "Not installed globally"
+
+echo ""
 echo "=== Clearing npm cache ==="
 npm cache clean --force
 
