@@ -1,0 +1,1 @@
+1. Solid examples of Prompt and Resource
