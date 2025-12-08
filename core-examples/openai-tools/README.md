@@ -1,6 +1,34 @@
 # openai-tools
 
-MCP Server with Streamable HTTP Transport built with LeanMCP SDK
+MCP Server for OpenAI Image Generation using LeanMCP SDK.
+
+## Features
+
+- **generateImage** - Generate images from text prompts (gpt-image-1, DALL-E 3, DALL-E 2)
+- **editImage** - Edit existing images with text prompts
+- **getApiStatus** - Check OpenAI API configuration
+
+## Setup
+
+1. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Add your OpenAI API key to `.env`:
+   ```
+   OPENAI_API_KEY=sk-your-key-here
+   ```
+
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+4. Start the server:
+   ```bash
+   npm run dev
+   ```
 
 ## Quick Start
 
