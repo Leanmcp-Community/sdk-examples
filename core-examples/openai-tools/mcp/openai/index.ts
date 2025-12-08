@@ -153,20 +153,14 @@ export class OpenAIImageService {
     }
 
     return {
-      content: [{
-        type: "text" as const,
-        text: JSON.stringify({
-          success: true,
-          model,
-          size,
-          quality,
-          created: result.created,
-          // File path where image is saved
-          savedTo: filepath,
-          filename,
-          usage: result.usage || null
-        }, null, 2)
-      }]
+      success: true,
+      model,
+      size,
+      quality,
+      created: result.created,
+      savedTo: filepath,
+      filename,
+      usage: result.usage || null
     };
   }
 
@@ -218,18 +212,13 @@ export class OpenAIImageService {
     }
 
     return {
-      content: [{
-        type: "text" as const,
-        text: JSON.stringify({
-          success: true,
-          model: "gpt-image-1",
-          size: input.size || "1024x1024",
-          created: result.created,
-          savedTo: filepath,
-          filename,
-          usage: result.usage || null
-        }, null, 2)
-      }]
+      success: true,
+      model: "gpt-image-1",
+      size: input.size || "1024x1024",
+      created: result.created,
+      savedTo: filepath,
+      filename,
+      usage: result.usage || null
     };
   }
 
