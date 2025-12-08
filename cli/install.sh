@@ -2,7 +2,7 @@
 # install.sh - Install @leanmcp/cli for Mac and Linux
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/Leanmcp-Community/sdk-examples/main/cli/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Leanmcp-Community/sdk-examples/refs/heads/main/cli/install.sh | bash
 #   or
 #   bash install.sh
 #
