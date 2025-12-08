@@ -16,7 +16,9 @@ else
 fi
 
 echo ""
-echo "=== Uninstalling @leanmcp/cli globally ==="
+echo "=== Removing symlink fix and uninstalling @leanmcp/cli globally ==="
+CLI_PATH=$(npm root -g)/@leanmcp/cli/dist
+rm -f "$CLI_PATH/index.js" 2>/dev/null  # Remove symlink if exists
 npm uninstall -g @leanmcp/cli 2>/dev/null || echo "Not installed globally"
 
 echo ""
