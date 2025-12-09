@@ -1,6 +1,24 @@
-# customer-assistant
+# Customer Assistant
 
-MCP Server with Streamable HTTP Transport built with LeanMCP SDK
+MCP Server demonstrating **Prompts** in LeanMCP — template prompts that AI agents can use as starting points.
+
+## What Are Prompts?
+
+Prompts are reusable templates that provide context and instructions to AI agents. They can:
+- Define assistant personas (customer support, code reviewer)
+- Include dynamic arguments (customer name, code to review)
+- Set up multi-message conversations
+
+## Available Prompts
+
+| Prompt | Description | Arguments |
+|--------|-------------|-----------|
+| `customerSupport` | Customer support persona | `customerName`, `issueCategory?` |
+| `codeReview` | Code review expert | `code`, `language`, `focus?` |
+| `emailDraft` | Email writing assistant | `recipientName`, `purpose`, `tone?` |
+| `translator` | Translation assistant | `text`, `targetLanguage`, `sourceLanguage?` |
+| `generalAssistant` | Helpful assistant | (none) |
+| `docWriter` | Technical doc writer | (none) |
 
 ## Quick Start
 
@@ -8,14 +26,8 @@ MCP Server with Streamable HTTP Transport built with LeanMCP SDK
 # Install dependencies
 npm install
 
-# Start development server (hot reload)
+# Start development server
 npm run dev
-
-# Build for production
-npm run build
-
-# Run production server
-npm start
 ```
 
 ## Project Structure
@@ -23,61 +35,78 @@ npm start
 ```
 customer-assistant/
 ├── main.ts              # Server entry point
-├── mcp/                 # Services directory (auto-discovered)
+├── mcp/
+│   ├── prompts/
+│   │   └── index.ts     # Prompt examples (main)
 │   └── example/
-│       └── index.ts     # Example service
-├── .env                 # Environment variables
+│       └── index.ts     # Default example
 └── package.json
 ```
 
-## Adding New Services
-
-Create a new service directory in `mcp/`:
+## Code Example
 
 ```typescript
-// mcp/myservice/index.ts
-import { Tool, SchemaConstraint } from "@leanmcp/core";
+// mcp/prompts/index.ts
+import { Prompt, SchemaConstraint } from "@leanmcp/core";
 
-// Define input schema
-class MyToolInput {
-  @SchemaConstraint({ 
-    description: "Message to process",
-    minLength: 1
-  })
-  message!: string;
+class CustomerSupportInput {
+  @SchemaConstraint({ description: "Customer's name" })
+  customerName!: string;
 }
 
-export class MyService {
-  @Tool({ 
-    description: "My awesome tool",
-    inputClass: MyToolInput
-  })
-  async myTool(input: MyToolInput) {
+export class CustomerAssistantService {
+
+  @Prompt({ description: "Customer support assistant" })
+  customerSupport(input: CustomerSupportInput) {
     return {
-      content: [{
-        type: "text",
-        text: `You said: ${input.message}`
+      messages: [{
+        role: "user" as const,
+        content: {
+          type: "text" as const,
+          text: `You are a helpful customer support agent.
+          
+Customer Name: ${input.customerName}
+
+Be polite, acknowledge concerns, and provide clear solutions.`
+        }
+      }]
+    };
+  }
+
+  // Prompt without arguments
+  @Prompt({ description: "General assistant" })
+  generalAssistant() {
+    return {
+      messages: [{
+        role: "user" as const,
+        content: {
+          type: "text" as const,
+          text: "You are a helpful, friendly assistant."
+        }
       }]
     };
   }
 }
 ```
 
-Services are automatically discovered and registered - no need to modify `main.ts`!
-
-## Features
-
-- **Zero-config auto-discovery** - Services automatically registered from `./mcp` directory
-- **Type-safe decorators** - `@Tool`, `@Prompt`, `@Resource` with full TypeScript support
-- **Schema validation** - Automatic input validation with `@SchemaConstraint`
-- **HTTP transport** - Production-ready HTTP server with session management
-- **Hot reload** - Development mode with automatic restart on file changes
-
-## Testing with MCP Inspector
+## Test with MCP Inspector
 
 ```bash
 npx @modelcontextprotocol/inspector http://localhost:3001/mcp
 ```
+
+Then:
+1. Click **Prompts** tab
+2. See all available prompts
+3. Fill in arguments and test
+
+## Prompt Types
+
+| Type | Description | Example |
+|------|-------------|---------|
+| **Basic** | No arguments, static persona | `generalAssistant()` |
+| **With Args** | Dynamic content from inputs | `customerSupport(input)` |
+| **Multi-message** | Conversation starter | `codeReview(input)` with system + user messages |
 
 ## License
 
