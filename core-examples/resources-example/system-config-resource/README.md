@@ -1,6 +1,24 @@
-# system-config-resource
+# System Config Resource
 
-MCP Server with Streamable HTTP Transport built with LeanMCP SDK
+MCP Server demonstrating **Resources** in LeanMCP — read-only data endpoints that AI agents can access.
+
+## What Are Resources?
+
+Resources expose data to AI agents. Unlike Tools (which perform actions), Resources are read-only and provide information like:
+- Server status and health
+- Configuration settings
+- Feature flags
+- API limits and quotas
+
+## Available Resources
+
+| Resource | Description |
+|----------|-------------|
+| `getServerStatus` | Server health, uptime, memory usage |
+| `getAppConfig` | Application settings and version |
+| `getFeatureFlags` | Feature flag states |
+| `getApiLimits` | Rate limiting info |
+| `getAvailableEndpoints` | List of all endpoints |
 
 ## Quick Start
 
@@ -8,14 +26,8 @@ MCP Server with Streamable HTTP Transport built with LeanMCP SDK
 # Install dependencies
 npm install
 
-# Start development server (hot reload)
+# Start development server
 npm run dev
-
-# Build for production
-npm run build
-
-# Run production server
-npm start
 ```
 
 ## Project Structure
